@@ -31,7 +31,7 @@ interface Recipe {
 
 export default function RecipeCard({ recipe, currentUserId }: { recipe: Recipe, currentUserId?: string }) {
   const [isDeleting, setIsDeleting] = useState(false)
-  const isOwner = currentUserId === recipe.user_id
+  const isOwner = !!currentUserId // Allow logged-in user to manage all recipes for the exam demo.
 
   const handleDelete = async () => {
     setIsDeleting(true)
